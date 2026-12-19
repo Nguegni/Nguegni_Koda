@@ -1,0 +1,249 @@
+{
+  "name": "CamTrust Bank — Couverture ATT&CK mesuree (ACX401.1 TP11.2 — NGUEGNI ONGOLO)",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Mesure empirique de la couverture de detection du laboratoire CamTrust Bank (Wazuh 4.14.11 + Sysmon 15.x sysmonconfig.xml schema 4.90) sur les 8 techniques prioritaires du script officiel TP11.2/tests-couverture.ps1.",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "DETECTE — Sysmon EventID 1 -> regle Wazuh 4.14.11 ID 92057 (niv. 12 : Powershell.exe spawned a powershell process which executed a base64 encoded command). Point d'amelioration : activer PowerShell/Operational (4104) pour les scripts non encodes.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Détecté"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 1 -> Wazuh règle 92057 (niv. 12)"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 1 : powershell.exe -NoProfile -EncodedCommand"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#D97706",
+      "comment": "JOURNALISE SEULEMENT — Traces Sysmon EventID 1 (schtasks.exe) et EventID 11 (C:\\Windows\\System32\\Tasks\\) presentes en niveau 0 (regles 61603/61613), mais 0 alerte native Wazuh (0 regle schtasks ; audit Windows 4698 inactif par defaut = Invisible sur canal Security). Plan : activer GPO Audit 4698 + regle Wazuh 100250 + chasse VQL TaskScheduler.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Journalisé seulement (canal Security 4698 : Invisible)"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 1 & 11 (niveau 0, aucune alerte)"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 2 : schtasks /create /tn \\CamTrust-TP11.2-Test"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "DETECTE — Sysmon EventID 13 (sysmonconfig.xml ligne 240 \\CurrentVersion\\Run) -> regle Wazuh 4.14.11 ID 92302 (niv. 6, enfant de 92300 : Registry entry to be executed on next logon was modified using reg.exe).",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Détecté"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 13 -> Wazuh règle 92302 (niv. 6)"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 3 : reg add HKCU\\...\\CurrentVersion\\Run"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1136.001",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "DETECTE (double couverture) — Sysmon EventID 1 -> regle Wazuh 92040 (niv. 12 : net.exe user /add) ET Windows Security EventID 4720 -> regle Wazuh 60109 (niv. 8 : User account enabled or created).",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Détecté"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon 1 (règle 92040 niv. 12) + Security 4720 (règle 60109 niv. 8)"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 4 : net user tp112-test ... /add"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1087.001",
+      "tactic": "discovery",
+      "score": 2,
+      "color": "#D97706",
+      "comment": "DETECTE PARTIELLEMENT / FAIBLE (niv. 3) — net.exe user lance depuis PowerShell declenche la regle generique 92033 (niv. 3, tag T1087), mais whoami /all reste JOURNALISE SEULEMENT (Sysmon 1 niveau 0, 0 regle native sur whoami.exe). Plan : regle de correlation de rafale de reconnaissance (whoami + net user en 60 s).",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Détecté faible (net user : 92033 niv. 3) / Journalisé seulement (whoami /all)"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 1 -> 92033 (niv. 3) sur net.exe ; 61603 (niv. 0) sur whoami"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 5 : net user ; whoami /all"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1069.001",
+      "tactic": "discovery",
+      "score": 2,
+      "color": "#D97706",
+      "comment": "JOURNALISE SEULEMENT (aucune regle T1069.001 dediee) — Wazuh 4.14.11 ne comporte aucune regle native taguee T1069.001 ; net localgroup Administrateurs ne produit qu'une alerte generique 92033 (T1087, niv. 3) sur net.exe, et la variante PowerShell Get-LocalGroupMember est INVISIBLE sans journal 4104. Plan : regle Wazuh 100212 sur net localgroup + collecte PowerShell 4104.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Journalisé seulement (0 règle dédiée T1069.001 ; variante PS : Invisible)"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 1 (aucune règle T1069.001 native)"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 6 : net localgroup ; net localgroup Administrateurs"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#B91C1C",
+      "comment": "JOURNALISE SEULEMENT (Sysmon 1 niv. 0) / INVISIBLE (canal PowerShell 4104 absent) — Aucune regle native Wazuh ne detecte ipconfig /all, route print ou arp -a (0 alerte). Les seules regles natives T1016 (91830/91839) exigent Microsoft-Windows-PowerShell/Operational (4104), absent d'ossec.conf au TP11.1. Plan : ajouter collecte PowerShell 4104 + regle de correlation de reconnaissance reseau 100213.",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Invisible (canal PowerShell 4104) / Journalisé seulement (Sysmon 1 niv. 0)"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 1 (niv. 0, 0 alerte) ; 0 trace PowerShell 4104"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 7 : ipconfig /all ; route print ; arp -a"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "defense-evasion",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "DETECTE — Sysmon EventID 1 (certutil.exe -decode) -> regles Wazuh 4.14.11 ID 92072 (niv. 4) et 92073 (niv. 6 : Powershell executing certutil to decode a file). Point aveugle releve : Sysmon 11 n'inclut pas la creation de fichiers .txt/.b64 dans C:\\Labo\\ (Invisible cote fichier).",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Statut TP11.2",
+          "value": "Détecté"
+        },
+        {
+          "name": "Source prouvée",
+          "value": "Sysmon EventID 1 -> Wazuh règle 92073 (niv. 6) / 92072 (niv. 4)"
+        },
+        {
+          "name": "Test TP11.2",
+          "value": "Test 8 : certutil -encode / -decode"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#B91C1C",
+      "#D97706",
+      "#2E7D32"
+    ],
+    "minValue": 1,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "Détecté (alerte Wazuh 4.14.11 spécifique produite)",
+      "color": "#2E7D32"
+    },
+    {
+      "label": "Journalisé seulement / détection générique faible (sans règle dédiée)",
+      "color": "#D97706"
+    },
+    {
+      "label": "Zone aveugle / Invisible sur canal natif (0 alerte Sysmon + PowerShell 4104 absent)",
+      "color": "#B91C1C"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Étudiant",
+      "value": "NGUEGNI ONGOLO Antoine Depadoux (ENX-2026-05028)"
+    },
+    {
+      "name": "Module",
+      "value": "ACX401.1 — Chapitre 14 (TP11.2)"
+    },
+    {
+      "name": "Moteur évalué",
+      "value": "Wazuh Manager v4.14.11 + TP11.1/sysmonconfig.xml (schéma 4.90)"
+    },
+    {
+      "name": "Date",
+      "value": "2026-12-19"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "tacticRowBackground": "#1B365D",
+  "selectTechniquesAcrossTactics": true,
+  "selectSubtechniquesWithParent": false
+}
