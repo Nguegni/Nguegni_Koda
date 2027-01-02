@@ -1,0 +1,38 @@
+---
+# Exercice individuel Ch. 16 - Regle PSSI : delai d'inactivite de 10 minutes
+# Applique sur tous les routeurs Cisco IOS (agences_ios) et VyOS (agences_vyos)
+- name: Appliquer le delai d'inactivite de 10 minutes sur les routeurs Cisco IOS
+  hosts: agences_ios
+  gather_facts: false
+
+  tasks:
+    - name: Configurer exec-timeout 10 0 sur les lignes VTY (IOS)
+      cisco.ios.ios_config:
+        parents: "line vty 0 4"
+        lines:
+          - "exec-timeout {{ delai_inactivite_min }} 0"
+        save_when: modified
+
+    - name: Configurer exec-timeout 10 0 sur la console (IOS)
+      cisco.ios.ios_config:
+        parents: "line console 0"
+        lines:
+          - "exec-timeout {{ delai_inactivite_min }} 0"
+        save_when: modified
+
+- name: Appliquer le delai d'inactivite de 10 minutes sur les routeurs VyOS
+  hosts: agences_vyos
+  gather_facts: false
+
+  tasks:
+    - name: Configurer system login timeout a 600 secondes (10 minutes) sur VyOS
+      vyos.vyos.vyos_config:
+        lines:
+          - "set system login timeout {{ delai_inactivite_sec }}"
+        save: false
+      notify: Sauvegarder configuration VyOS
+
+  handlers:
+    - name: Sauvegarder configuration VyOS
+      vyos.vyos.vyos_config:
+        save: true

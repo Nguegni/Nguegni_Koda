@@ -1,0 +1,35 @@
+---
+# Variables specifiques a l'agence de Kribi (plan-agence-kribi.txt, site 40)
+hostname_equipement: R-KRIBI
+site_code: 40
+adresse_gestion: 10.40.99.1
+masque_gestion: 255.255.255.0
+wan_ip: 203.0.113.42
+wan_masque: 255.255.255.248
+wan_passerelle: 203.0.113.41
+vlans_agence:
+  - id: 10
+    nom: Back-office
+    reseau: 10.40.10.0/24
+    passerelle: 10.40.10.1
+  - id: 20
+    nom: Guichets
+    reseau: 10.40.20.0/24
+    passerelle: 10.40.20.1
+  - id: 40
+    nom: Objets_connectes
+    reseau: 10.40.40.0/24
+    passerelle: 10.40.40.1
+  - id: 50
+    nom: Invites
+    reseau: 10.40.50.0/24
+    passerelle: 10.40.50.1
+  - id: 99
+    nom: Administration
+    reseau: 10.40.99.0/24
+    passerelle: 10.40.99.1
+serveur_core_banking: 10.10.100.15
+base_core_banking: 10.10.110.10
+serveurs_dns:
+  - 10.10.100.10
+  - 10.10.100.11

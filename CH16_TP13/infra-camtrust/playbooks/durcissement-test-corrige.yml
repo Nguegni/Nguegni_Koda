@@ -1,0 +1,59 @@
+---
+# Mini-evaluation pratique Ch. 16 - Playbook durcissement-test.yml corrige
+# Corrections : suppression du secret en clair (deplace dans Vault),
+# correction de collecteur_syslog, correction indentation ligne 34,
+# ajout des guillemets Jinja2 sur name, sauvegarde conditionnee a modified.
+- name: Durcissement du routeur de test
+  hosts: agences_ios
+  gather_facts: false
+
+  tasks:
+    - name: Banniere legale
+      cisco.ios.ios_banner:
+        banner: login
+        text: "Acces reserve au personnel autorise de CamTrust Bank. Toute connexion est journalisee."
+        state: present
+
+    - name: NTP et journalisation
+      cisco.ios.ios_config:
+        lines:
+          - "ntp server {{ ntp_principal }}"
+          - "service timestamps log datetime msec localtime show-timezone"
+          - "logging host {{ collecteur_syslog }}"
+          - "logging trap informational"
+
+    - name: SSH version 2 seul et services inutiles desactives
+      cisco.ios.ios_config:
+        lines:
+          - "ip ssh version 2"
+          - "no service pad"
+          - "no ip bootp server"
+          - "no ip source-route"
+          - "service tcp-keepalives-in"
+          - "service tcp-keepalives-out"
+
+    - name: Administration limitee au reseau 10.10.99.0/24
+      cisco.ios.ios_config:
+        parents: "ip access-list standard ADMIN-SSH"
+        lines:
+          - "permit {{ reseau_admin }} {{ masque_inverse_admin }}"
+          - "deny any log"
+
+    - name: Liste ADMIN-SSH sur les lignes VTY
+      cisco.ios.ios_config:
+        parents: "line vty 0 4"
+        lines:
+          - "access-class ADMIN-SSH in"
+          - "transport input ssh"
+
+    - name: Compte local de secours
+      cisco.ios.ios_user:
+        name: "{{ compte_secours }}"
+        privilege: 15
+        configured_password: "{{ mdp_secours }}"
+        update_password: on_create
+        state: present
+
+    - name: Enregistrer la configuration
+      cisco.ios.ios_config:
+        save_when: modified

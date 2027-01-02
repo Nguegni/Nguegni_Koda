@@ -1,0 +1,12 @@
+---
+# Parametres communs de conformite PSSI - CamTrust Bank
+ntp_principal: 10.10.99.20
+collecteur_syslog: 10.10.99.30
+reseau_admin_cidr: 10.10.99.0/24
+reseau_admin: 10.10.99.0
+masque_inverse_admin: 0.0.0.255
+delai_inactivite_min: 10
+delai_inactivite_sec: 600
+compte_secours: secours
+mdp_secours: "{{ vault_mdp_secours }}"
+banniere_legale: "Acces reserve au personnel autorise de CamTrust Bank. Toute connexion est journalisee."

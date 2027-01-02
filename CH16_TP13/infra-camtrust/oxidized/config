@@ -1,0 +1,32 @@
+---
+# Configuration Oxidized assainie - CamTrust Bank (TP13.1)
+# Le secret du compte lecture seule est injecte via variable d'environnement / coffre
+username: oxidized
+# secret defini hors depot via OXIDIZED_SECRET (non stocke en clair)
+interval: 3600
+rest: 127.0.0.1:8888
+vars:
+  ios_rbac: true
+input:
+  default: ssh
+  ssh:
+    secure: true
+output:
+  default: git
+  git:
+    user: Oxidized
+    email: oxidized@camtrust.lab
+    repo: "/home/oxidized/configs.git"
+source:
+  default: csv
+  csv:
+    file: "/home/oxidized/router.db"
+    delimiter: !ruby/regexp /:/
+    map:
+      name: 0
+      model: 1
+hooks:
+  alerte_siem:
+    type: exec
+    events: [post_store]
+    cmd: 'logger -n 10.10.99.30 -P 514 -t oxidized "Configuration modifiee : $OX_NODE_NAME"'

@@ -1,0 +1,14 @@
+---
+# Variables de connexion et valeurs communes des routeurs d'agence Cisco IOS
+ansible_connection: ansible.netcommon.network_cli
+ansible_network_os: cisco.ios.ios
+ansible_user: ansible
+ansible_become: true
+ansible_become_method: enable
+
+ntp_principal: 10.10.99.20
+collecteur_syslog: 10.10.99.30
+reseau_admin: 10.10.99.0
+masque_inverse_admin: 0.0.0.255
+compte_secours: secours
+mdp_secours: "{{ vault_mdp_secours }}"

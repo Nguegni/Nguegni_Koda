@@ -1,0 +1,23 @@
+<!-- Regles Wazuh TP13.1 - Detection de derive de configuration via Oxidized -->
+<group name="camtrust,netdevops,oxidized,">
+  <rule id="100400" level="6">
+    <program_name>oxidized</program_name>
+    <match>Configuration modifiee</match>
+    <description>NetDevOps Oxidized : modification de configuration detectee sur un equipement reseau</description>
+    <mitre>
+      <id>T1562</id>
+      <id>T1565</id>
+    </mitre>
+    <group>configuration_change,pci_dss_10.6.1,</group>
+  </rule>
+
+  <rule id="100401" level="10">
+    <if_sid>100400</if_sid>
+    <time>05:00-23:59</time>
+    <description>ALERTE HAUTE Oxidized : modification de configuration hors fenetre de changement autorisee (00:00-05:00)</description>
+    <mitre>
+      <id>T1562.004</id>
+    </mitre>
+    <group>unauthorized_change,configuration_drift,</group>
+  </rule>
+</group>
