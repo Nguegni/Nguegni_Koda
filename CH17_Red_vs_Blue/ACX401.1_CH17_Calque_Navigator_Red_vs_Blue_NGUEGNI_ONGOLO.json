@@ -1,0 +1,418 @@
+{
+  "name": "CamTrust Bank — Couverture ATT&CK Consolidée Red vs Blue (ACX401.1 Ch. 17)",
+  "versions": {
+    "attack": "16",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Couverture consolidée de l'instance CamTrust Bank (Wazuh 4.14.11, Sysmon 15.x, Suricata, NetFlow, Oxidized, Velociraptor) mappée sur les 6 injections Red Team (CALDERA / Atomic Red Team).",
+  "filters": {
+    "platforms": [
+      "Windows",
+      "Linux",
+      "Network"
+    ]
+  },
+  "sorting": 0,
+  "layout": {
+    "layout": "side",
+    "aggregateFunction": "average",
+    "showID": true,
+    "showName": true,
+    "showAggregateScores": false,
+    "countUnscored": false
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1566.001",
+      "tactic": "initial-access",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté — Inj. 1 (Phishing MoMo) — Postfix/SPF/DKIM/DMARC + RPZ BIND9 + Wazuh",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 1 (Phishing MoMo)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Postfix/SPF/DKIM/DMARC + RPZ BIND9 + Wazuh"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1566.002",
+      "tactic": "initial-access",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté — Inj. 1 (Phishing MoMo) — BIND9 RPZ + Suricata HTTP/DNS + Wazuh",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 1 (Phishing MoMo)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "BIND9 RPZ + Suricata HTTP/DNS + Wazuh"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1059.001",
+      "tactic": "execution",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP11.2) — Inj. 2 (Poste agence) — Sysmon 1 -> Wazuh 92057 (niv. 12)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 2 (Poste agence)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP11.2)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sysmon 1 -> Wazuh 92057 (niv. 12)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "defense-evasion",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP11.2) — Inj. 2 (Poste agence) — Sysmon 1 -> Wazuh 92073 (niv. 6)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 2 (Poste agence)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP11.2)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sysmon 1 -> Wazuh 92073 (niv. 6)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1547.001",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP11.2) — Inj. 2 (Poste agence) — Sysmon 13 -> Wazuh 92302 (niv. 6)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 2 (Poste agence)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP11.2)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sysmon 13 -> Wazuh 92302 (niv. 6)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1053.005",
+      "tactic": "persistence",
+      "score": 2,
+      "color": "#D97706",
+      "comment": "Journalisé / VQL — Inj. 2 (Poste agence) — Sysmon 1/11 + VQL + GPO Audit 4698",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 2 (Poste agence)"
+        },
+        {
+          "name": "Statut",
+          "value": "Journalisé / VQL"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sysmon 1/11 + VQL + GPO Audit 4698"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1087.001",
+      "tactic": "discovery",
+      "score": 2,
+      "color": "#D97706",
+      "comment": "Partiel (TP11.2) — Inj. 3 (Latéral AD) — Sysmon 1 -> Wazuh 92033 (niv. 3)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 3 (Latéral AD)"
+        },
+        {
+          "name": "Statut",
+          "value": "Partiel (TP11.2)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sysmon 1 -> Wazuh 92033 (niv. 3)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "score": 1,
+      "color": "#B91C1C",
+      "comment": "Zone aveugle PS4104 — Inj. 3 (Latéral AD) — Sysmon 1 (niv. 0) -> Activer PS 4104",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 3 (Latéral AD)"
+        },
+        {
+          "name": "Statut",
+          "value": "Zone aveugle PS4104"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sysmon 1 (niv. 0) -> Activer PS 4104"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1078",
+      "tactic": "defense-evasion",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.2) — Inj. 3 (Latéral AD) — CU1 Wazuh 100010–100013 (niv. 10)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 3 (Latéral AD)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.2)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "CU1 Wazuh 100010–100013 (niv. 10)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1136.002",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.2/11.2) — Inj. 3 (Latéral AD) — CU4 100040/100041 + 92040/60109",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 3 (Latéral AD)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.2/11.2)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "CU4 100040/100041 + 92040/60109"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1098",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.2/9.4) — Inj. 3 (Latéral AD) — CU4 100041 (4728) + Sigma 100202 (4732)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 3 (Latéral AD)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.2/9.4)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "CU4 100041 (4728) + Sigma 100202 (4732)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1543.003",
+      "tactic": "persistence",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.4) — Inj. 3 (Latéral AD) — Sigma 100203 (EventID 7045, niv. 8)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 3 (Latéral AD)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.4)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Sigma 100203 (EventID 7045, niv. 8)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1048.002",
+      "tactic": "exfiltration",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.2/10) — Inj. 4 (Exfiltration) — CU5 Wazuh 100050 + Suricata + NetFlow",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 4 (Exfiltration)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.2/10)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "CU5 Wazuh 100050 + Suricata + NetFlow"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1565.001",
+      "tactic": "impact",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.2/13.1) — Inj. 5 (Altér. routeur) — CU3 100030–100032 + Oxidized 100450/451",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 5 (Altér. routeur)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.2/13.1)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "CU3 100030–100032 + Oxidized 100450/451"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1070.001",
+      "tactic": "defense-evasion",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté (TP9.2/9.4) — Inj. 6 (Rançongiciel) — CU6 100061 + Sigma 100201 (EventID 1102)",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 6 (Rançongiciel)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté (TP9.2/9.4)"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "CU6 100061 + Sigma 100201 (EventID 1102)"
+        }
+      ]
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "score": 3,
+      "color": "#2E7D32",
+      "comment": "Détecté + Confiné — Inj. 6 (Rançongiciel) — Wazuh FIM + Velociraptor + VLAN 250",
+      "enabled": true,
+      "metadata": [
+        {
+          "name": "Injection Red Team",
+          "value": "Inj. 6 (Rançongiciel)"
+        },
+        {
+          "name": "Statut",
+          "value": "Détecté + Confiné"
+        },
+        {
+          "name": "Source / Règle",
+          "value": "Wazuh FIM + Velociraptor + VLAN 250"
+        }
+      ]
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#B91C1C",
+      "#D97706",
+      "#2E7D32"
+    ],
+    "minValue": 1,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "Détecté (alerte SIEM/IDS/EDR active et vérifiée)",
+      "color": "#2E7D32"
+    },
+    {
+      "label": "Journalisé / Détection partielle (chasse VQL / durcissement GPO)",
+      "color": "#D97706"
+    },
+    {
+      "label": "Zone aveugle identifiée (remédiation PowerShell 4104 requise)",
+      "color": "#B91C1C"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "Équipe Blue",
+      "value": "NGUEGNI ONGOLO Antoine Depadoux (ENX-2026-05028) & NKODA Xavier"
+    },
+    {
+      "name": "Module",
+      "value": "ACX401.1 — Chapitre 17 · Projet de synthèse Red vs Blue"
+    },
+    {
+      "name": "Date",
+      "value": "2027-01-02"
+    }
+  ]
+}
